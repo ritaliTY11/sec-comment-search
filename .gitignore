@@ -1,0 +1,21 @@
+# Files Git should never save or upload.
+
+# Private settings, such as the contact details the SEC asks scripts to send
+.env
+
+# Personal notes about how to explain things to Rita
+ABOUT_RITA.md
+
+# Downloaded letters and filings: large, and can be downloaded again
+data/raw/
+
+# Python's own working files
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Mac and editor files
+.DS_Store
+.vscode/
