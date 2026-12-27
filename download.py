@@ -22,7 +22,7 @@ def download():
     r = requests.get(search_idx, headers=h, timeout=10)
     r.raise_for_status()
     # Fetch letters
-    for info in r.json()["hits"]["hits"][:6]:
+    for info in r.json()["hits"]["hits"]:
         source = info["_source"]
         if source["file_type"] != "TEXT-EXTRACT":
             continue
