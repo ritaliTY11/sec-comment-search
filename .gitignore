@@ -10,7 +10,7 @@ ABOUT_RITA.md
 MILESTONES.md
 
 # Downloaded letters and filings: large, and can be downloaded again
-data/raw/
+data
 
 # Python's own working files
 .venv/

@@ -6,7 +6,7 @@ import time
 def download():
     """download 10K & 10Q form correspondence from 2020 to 2024"""
     Path("data/letters").mkdir(parents=True, exist_ok=True)
-    csv_path = Path("data/letters/log.csv")
+    csv_path = Path("data/log.csv")
     # Initialize log.csv
     if not csv_path.exists():
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
