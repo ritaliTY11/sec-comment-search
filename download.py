@@ -11,7 +11,7 @@ def download():
     if not csv_path.exists():
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
             csv.DictWriter(f, fieldnames=[
-                "adsh", "company", "date", "file_name"]).writeheader()
+                "adsh", "company", "cik", "date", "url", "file_name"]).writeheader()
     # Initialize seen letters set from log.csv
     with open(csv_path, "r", newline="", encoding="utf-8") as f:
         seen = {row["adsh"] for row in csv.DictReader(f)}
@@ -31,9 +31,10 @@ def download():
         time.sleep(1)
         id = "".join(source["adsh"].split("-"))
         fname = info["_id"].split(":")[1]
-        company = source["ciks"][0]
+        cik = source["ciks"][0]
         date = source["file_date"]
-        url = f"https://www.sec.gov/Archives/edgar/data/{company}/{id}/{fname}"
+        company = source["display_names"][0]
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{id}/{fname}"
         try:
             r = requests.get(url, headers=h, timeout=10)
             r.raise_for_status()
@@ -55,10 +56,12 @@ def download():
         # Update log
         with open(csv_path, "a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=[
-                "adsh", "company", "date", "file_name"])
+                "adsh", "company", "cik", "date", "url", "file_name"])
             writer.writerow({"adsh": source["adsh"],
+                    "cik": cik,
                     "company": company,
                     "date": date, 
+                    "url": url,
                     "file_name": cname})
 
 

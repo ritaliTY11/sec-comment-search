@@ -4,7 +4,7 @@
 
 Staff at the US Securities and Exchange Commission (SEC) read companies' filings and send letters asking for changes. The letters and the companies' replies are public.
 
-The goal of this project: paste a paragraph from the Management's Discussion and Analysis (MD&A) section of a filing, and see similar past cases, what the SEC asked, how the company replied, and the most likely type of request.
+The goal of this project: paste a paragraph from the Management's Discussion and Analysis (MD&A) section of a filing, and see similar past cases, what the SEC asked, how the cik replied, and the most likely type of request.
 
 It does **not** predict whether the SEC would comment, judge whether a paragraph is legal, or give legal advice. Do not paste confidential information.
 
