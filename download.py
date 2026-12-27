@@ -17,7 +17,7 @@ def download():
         seen = {row["adsh"] for row in csv.DictReader(f)}
     # Fetch search index page
     search_idx = "https://efts.sec.gov/LATEST/search-index?q=%22Discussion%20and%20Analysis%20of%20Financial%20Condition%22%20%22Form%2010-K%22&dateRange=custom&category=custom&startdt=2020-01-01&enddt=2024-12-31&forms=UPLOAD"
-    user = Path(".env").read_text(encoding="utf-8").split()[3]
+    user = Path(".env").read_text(encoding="utf-8").split('"')[1]
     h = {"User-Agent": user, "Accept-Language": "en"}
     r = requests.get(search_idx, headers=h, timeout=10)
     r.raise_for_status()
