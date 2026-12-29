@@ -34,9 +34,8 @@ def build_skip_headers(text: list) -> tuple[list, int]:
     headers = []
     while not is_date(text[i]):
         i += 1
-    headers.append(text[i]) # add date
+    headers.append(text[i].strip()) # add date
     i += 2 # skip the blank line under the first occurance of date
-    print(text[i])
     while text[i]:
         headers.append(text[i].strip())
         i += 1
@@ -44,7 +43,7 @@ def build_skip_headers(text: list) -> tuple[list, int]:
         if not t or len(text[i]) < 4:
             i += 1
             continue
-        elif text[i][:5] == "Dear ":
+        elif text[i].strip()[:5] == "Dear ":
             break
         else:
             i += 1
@@ -57,20 +56,23 @@ def clean(text: list) -> list:
     if len(headers) < 6:
         print("incorrect header parsing")
         raise ValueError
-    name = headers[1].strip()
-    date = headers[0].strip()
-    in_headers = False
+    header_start = [headers[1], headers[0]]
+    is_headers = False
+    was_headers = False
     for t in text[start:]:
-        if in_headers:
+        if is_page_num(t) or t.strip() == "FirstName LastName":
+            is_headers = False
+            was_headers = True
+        elif t.strip() in header_start:
+            is_headers = True
+        elif is_headers:
             continue
-        elif t.strip() == name:
-            in_headers = True
-        elif t.strip() == date:
-            if in_headers:
-                in_headers = False
         elif is_end(t):
             break
+        elif was_headers and not t:
+            was_headers = False
         else:
+            was_headers = False
             cleaned.append(t)
     return cleaned
 
@@ -80,5 +82,6 @@ def splitter():
     return None
 
 if __name__ == "__main__":
-    text = Path("data/letters/0000000000-24-011697.txt").read_text(encoding="utf-8").splitlines()
-    print(clean(text))
+    text = Path("data/letters/0000000000-24-006745.txt").read_text(encoding="utf-8").splitlines()
+    for t in clean(text):
+        print(t)
