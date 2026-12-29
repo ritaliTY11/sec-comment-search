@@ -21,7 +21,7 @@ Step
 4. End 
     A comment ends at the first of these: the next comment, a heading, or the closing text ("We remind you...", "In closing..." or "Please contact...")	
         Heading:
-        	A line at the left edge that starts with a capital letter, a number or a bracket, and the next line is indented.
+        	A line at the left edge that starts with a capital letter, a number or a bracket, and the next line is not indented.
 
 **Reason:**
 Manually screened 5 letters & tested assumptions.
