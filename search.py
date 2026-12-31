@@ -24,10 +24,7 @@ def search(query: str) -> list[dict[str, str]]:
     match_info = [info[i] | {"score":scores[i]} \
                   for i in desc_indices[:5] if scores[i] >= tol]
     return match_info
-    
 
 if __name__ == "__main__":
     res = search("epistemology")
     print(res)
-
-    
