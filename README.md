@@ -14,11 +14,12 @@ In progress. Started in December 2026.
 
 | Part | State |
 |---|---|
-| Download letters from EDGAR, the SEC's public filing site | Working: 50 letters from 50 companies, 2020 to 2024 |
-| Split letters into comments and mark the MD&A ones | Working: 165 comments, 119 about MD&A |
+| Download letters from EDGAR, the SEC's public filing site | Working: 304 letters from 271 companies, 2020 to 2025 |
+| Split letters into comments and mark the MD&A ones | Working: 857 comments, 597 marked as MD&A |
 | Search by shared words (TF-IDF) | Working |
 | Search by meaning (pretrained transformer model) | Working |
 | Compare the two searches | Next |
+| Label comments by type of request | Started: label names drafted, first 15 comments chosen |
 | Predict the type of request, such as "quantify each factor" | Planned |
 | Accuracy test and demo page | Planned |
 
@@ -69,7 +70,7 @@ You need Python 3.12 or newer. The commands are for Mac or Linux.
    python comment_saver.py
    ```
 
-   The download waits one second before each letter and skips letters it already has.
+   The download covers 2020 to 2025. It waits one second before each letter, so the first run takes at least 5 minutes, and it skips letters it already has.
 
 4. Search by shared words. Replace the example paragraph with your own:
 
@@ -104,13 +105,14 @@ Both searches run on your computer and do not save what you paste. Even so, do n
 
 ## Known limits
 
-- **Small collection.** All 50 letters are about annual reports (Form 10-K). Letters about US public offerings (Form S-1) are not included yet.
+- **Partial collection.** For each year, the download saves only the letters on the first page of EDGAR's search results, about 50 a year. More letters match the search.
+- **Annual reports only.** The letters were found by searching for Form 10-K, the annual report. Letters about US public offerings (Form S-1) are not included yet.
 - **Shared words:** "increase" and "increased" count as different words.
 - **Meaning:** the model finds texts about the same subject, which may not be the same type of request. It always returns 5 results, even when nothing is a good match.
-- **Long texts are cut.** The model reads only the first 256 tokens (word pieces) of a text. One of the 119 comments is longer than that.
+- **Long texts are cut.** The model reads only the first 256 tokens (word pieces) of a text. About 13 of the 597 MD&A comments are longer than that.
 - **It compares your paragraph with SEC comments,** not with the paragraphs the SEC was commenting on.
 - **No accuracy figure yet.** Scores rank the results. They are not probabilities.
-- **Two comments are garbled,** because the SEC's own text versions of those letters are garbled.
+- **At least four comments are garbled,** because the SEC's own text versions of those letters are garbled.
 
 ## Use of AI
 
