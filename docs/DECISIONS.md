@@ -2,6 +2,28 @@
 
 A running note of choices made in this project. Newest first. The reason should be in Rita's own words.
 
+## Request-type labels
+
+**Date:** 2027-01-01
+**Status:** starting set, not final. Review it after labeling the first 15 comments.
+**Question:** What types of request should the tool predict?
+**Labels:** type them in the `label` column of `labels/labels.csv`, spelled exactly as here.
+
+| Label | The SEC mainly wants the company to... |
+|---|---|
+| `quantify` | put numbers on something it described in words |
+| `explain` | say why something happened, or why it made a choice |
+| `add` | include information that is missing |
+| `non-gaap` | fix a figure calculated outside standard accounting rules, such as adjusted EBITDA |
+| `clarify` | say what a term or number means |
+| `other` | do something else |
+| `unsure` | (cannot decide) |
+
+**If a comment asks for several things:** label the main one. The rule for choosing the main one is still open. Until then, write the labels you were torn between in the `note` column.
+**If a label changes:** update this table, add a line under Changes, and update the rows in `labels/labels.csv` that used the old label.
+**Reason:** (Rita to write)
+**Changes:** none yet
+
 ## Template
 
 **Date:** 2026-12-27
