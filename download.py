@@ -3,8 +3,11 @@ from pathlib import Path
 import csv
 import time
 
-def download():
-    """download 10K & 10Q form correspondence from 2020 to 2024"""
+def download(year, page, start):
+    """
+    download 10K & 10Q form correspondence given year (year), 
+    search page number (page), and number of documents to skip (start)
+    """
     Path("data/letters").mkdir(parents=True, exist_ok=True)
     csv_path = Path("data/log.csv")
     # Initialize log.csv
@@ -16,7 +19,7 @@ def download():
     with open(csv_path, "r", newline="", encoding="utf-8") as f:
         seen = {row["adsh"] for row in csv.DictReader(f)}
     # Fetch search index page
-    search_idx = "https://efts.sec.gov/LATEST/search-index?q=%22Discussion%20and%20Analysis%20of%20Financial%20Condition%22%20%22Form%2010-K%22&dateRange=custom&category=custom&startdt=2020-01-01&enddt=2024-12-31&forms=UPLOAD"
+    search_idx = f"https://efts.sec.gov/LATEST/search-index?q=%22Discussion%20and%20Analysis%20of%20Financial%20Condition%22%20%22Form%2010-K%22&dateRange=custom&category=custom&startdt={year}-01-01&enddt={year}-12-31&forms=UPLOAD&page={page}&from={start}"
     user = Path(".env").read_text(encoding="utf-8").split('"')[1]
     h = {"User-Agent": user, "Accept-Language": "en"}
     r = requests.get(search_idx, headers=h, timeout=10)
@@ -66,4 +69,9 @@ def download():
 
 
 if __name__ == "__main__":
-    download()
+    years = range(2020,2026)
+    pages = [1, 2]
+    start = 0
+    for y in years:
+        for p in pages:
+            download(y, p, start)
